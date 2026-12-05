@@ -1,0 +1,6 @@
+{
+  "/admin/page": "app/admin/page.js",
+  "/api/admin/messages/route": "app/api/admin/messages/route.js",
+  "/api/admin/projects/route": "app/api/admin/projects/route.js",
+  "/page": "app/page.js"
+}

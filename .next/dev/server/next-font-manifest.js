@@ -1,0 +1,1 @@
+self.__NEXT_FONT_MANIFEST="{\n  \"app\": {\n    \"[project]/src/app/admin/page\": [\n      \"static/media/ClashDisplay_Variable-s.p.32x5rqpdt5hru.woff2\"\n    ],\n    \"[project]/src/app/page\": [\n      \"static/media/ClashDisplay_Variable-s.p.32x5rqpdt5hru.woff2\"\n    ]\n  },\n  \"appUsingSizeAdjust\": true,\n  \"pages\": {},\n  \"pagesUsingSizeAdjust\": false\n}"
