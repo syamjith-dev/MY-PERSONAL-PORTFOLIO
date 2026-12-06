@@ -140,6 +140,18 @@ function verifyScryptHash(password: string, storedHash: string): boolean {
   }
 }
 
+function cleanEnvValue(value: string | undefined): string {
+  if (!value) return "";
+  const trimmed = value.trim();
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
 export function verifyAdminCredentials(
   email: string,
   password: string
@@ -147,15 +159,16 @@ export function verifyAdminCredentials(
   ok: boolean;
   error?: string;
 } {
-  const configuredEmail = process.env.ADMIN_EMAIL || "syamjithLoq@mail.com";
-  const configuredHash = process.env.ADMIN_PASSWORD_HASH;
-  const configuredPassword = process.env.ADMIN_PASSWORD;
+  const configuredEmail =
+    cleanEnvValue(process.env.ADMIN_EMAIL) || "syamjithLoq@mail.com";
+  const configuredHash = cleanEnvValue(process.env.ADMIN_PASSWORD_HASH);
+  const configuredPassword = cleanEnvValue(process.env.ADMIN_PASSWORD);
 
   if (!configuredHash && !configuredPassword) {
     return {
       ok: false,
       error:
-        "Admin authentication is not configured. Set ADMIN_PASSWORD or ADMIN_PASSWORD_HASH in .env.local.",
+        "Admin authentication is not configured. Set ADMIN_PASSWORD or ADMIN_PASSWORD_HASH in environment variables.",
     };
   }
 
@@ -163,9 +176,10 @@ export function verifyAdminCredentials(
     email.trim().toLowerCase() === configuredEmail.trim().toLowerCase();
 
   let passwordMatches = false;
-  if (configuredHash) {
+  if (configuredHash && configuredHash.includes(":")) {
     passwordMatches = verifyScryptHash(password, configuredHash);
-  } else if (configuredPassword) {
+  }
+  if (!passwordMatches && configuredPassword) {
     const inputPassBuf = Buffer.from(password);
     const expectedPassBuf = Buffer.from(configuredPassword);
     passwordMatches =

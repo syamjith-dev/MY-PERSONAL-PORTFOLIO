@@ -112,7 +112,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={clashDisplay.variable} suppressHydrationWarning>
-      <head>
+      <body className="bg-neutral-50 dark:bg-neutral-950 text-neutral-950 dark:text-neutral-50 transition-colors duration-300 selection:bg-neutral-950 selection:text-white dark:selection:bg-white dark:selection:text-neutral-950">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
@@ -121,8 +121,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-      </head>
-      <body className="bg-neutral-50 dark:bg-neutral-950 text-neutral-950 dark:text-neutral-50 transition-colors duration-300 selection:bg-neutral-950 selection:text-white dark:selection:bg-white dark:selection:text-neutral-950">
         <ThemeProvider>
           <CustomCursor />
           {children}

@@ -66,7 +66,9 @@ export function Footer({ settings }: FooterProps) {
         </div>
 
         <div className="pt-8 border-t border-neutral-200/70 dark:border-neutral-800/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 dark:text-neutral-400">
-          <p>© {new Date().getFullYear()} Syamjith. All rights reserved.</p>
+          <p suppressHydrationWarning>
+            © {new Date().getFullYear()} Syamjith. All rights reserved.
+          </p>
 
           <div className="flex items-center gap-4">
             <a
